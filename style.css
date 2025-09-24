@@ -1,0 +1,74 @@
+/* ===== Base reset ===== */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #f5ede3;       /* matches sketch background */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;  /* avoid rubber-band on mobile */
+}
+
+/* ===== App / Canvas ===== */
+#app {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* p5 sets fixed 1600x900; scale down responsively without stretching */
+canvas {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: min(100vw, 1600px);
+  height: auto;
+  display: block;
+  image-rendering: auto;      /* crisp but not pixelated */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ===== HUD: hint & error ===== */
+.hint,
+.error {
+  position: fixed;
+  z-index: 20;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.25;
+  user-select: none;
+  pointer-events: none;        /* don't block canvas interactions */
+  backdrop-filter: blur(4px);
+}
+
+/* hint (bottom-left) */
+.hint {
+  left: 12px;
+  bottom: 12px;
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+}
+
+/* error (bottom-right) */
+.error {
+  right: 12px;
+  bottom: 12px;
+  background: #ffecec;
+  color: #a00;
+  border: 1px solid #f1b5b5;
+  max-width: 44ch;
+}
+
+/* Utility: hide any HUD when needed (e.g., during intro) */
+.hidden { display: none !important; }
+
+/* Small screens: make HUD a bit smaller */
+@media (max-width: 640px) {
+  .hint, .error { font-size: 12px; padding: 6px 10px; }
+}
+.intro-on { background:#000 !important; }
+.hidden { display:none !important; }
